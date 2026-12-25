@@ -5,6 +5,46 @@
     { "key": "metal", "label": "Metal", "type": "text" },
     { "key": "purity", "label": "Purity", "type": "text" },
     { "key": "weight", "label": "Weight (grams)", "type": "text" },
-    { "key": "price", "label": "Price (₹)", "type": "number" }
-  ]
+    { "key": "price", "label": "Price", "type": "number", "prefix": "₹" }
+  ],
+  "site": {
+    "phone": "+91 00000 00000",
+    "whatsapp": "910000000000",
+    "email": "hello@example.com",
+    "address": "21 Main Market, Demo City",
+    "hours": "Open daily: 10 AM – 8 PM",
+    "colors": { "primary": "#8a6414", "dark": "#2b2118", "accent": "#b4872a", "soft": "#f8f1e0" },
+    "about": "A family jewellery store offering hallmarked gold, silver and diamond designs for every occasion.",
+    "hero": {
+      "badge": "Hallmarked jewellery",
+      "title": "Designs that stay with you",
+      "text": "Explore our gold, silver and diamond collections and send an enquiry for the pieces you love.",
+      "search": "Search by product name"
+    },
+    "cta": "Enquire Now",
+    "card_fields": ["metal", "purity", "price"],
+    "stats": [["500+", "Designs"], ["25 yrs", "In business"], ["100%", "Hallmarked"], ["7 days", "Easy exchange"]],
+    "headings": {
+      "categories": ["Our Collections", "Pick by occasion"],
+      "items": ["Latest Designs", "Fresh from our workshop"],
+      "features": ["Why Choose Us", "Buy with confidence"],
+      "steps": ["How It Works", "Three simple steps"],
+      "testimonials": ["What Customers Say", "Sample feedback for demo purposes"],
+      "faq": ["Frequently Asked Questions", ""]
+    },
+    "icons": { "Bridal": "👑", "Daily Wear": "💍", "Diamond": "💎", "Gifting": "🎁" },
+    "features": [
+      ["✅", "Hallmarked", "Certified purity on every gold piece."],
+      ["♻️", "Easy Exchange", "Simple exchange and buyback."],
+      ["🎨", "Custom Design", "Get pieces made your way."]
+    ],
+    "steps": [
+      ["Browse", "Explore collections and prices."],
+      ["Enquire", "Send us your number and the design you like."],
+      ["Visit", "See the piece in our store and buy."]
+    ],
+    "testimonials": [["Lovely designs and honest pricing.", "Neha A."], ["They customised my ring perfectly.", "Arjun P."]],
+    "faq": [["Is the price fixed?", "Gold rates change daily, so the final price is confirmed at the store."], ["Do you make custom designs?", "Yes, share your idea with us."]],
+    "booking": { "title": "Send an Enquiry", "menu": "Enquiries", "date": false, "slots": [] }
+  }
 }

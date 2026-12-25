@@ -9,6 +9,8 @@
 defined('ABSPATH') || exit;
 require __DIR__ . '/cards.php';
 require __DIR__ . '/demo.php';
+require __DIR__ . '/search.php';
+require __DIR__ . '/booking.php';
 
 function gc_config()
 {
@@ -97,7 +99,8 @@ add_action('save_post_gc_item', function ($post_id) {
 
 add_filter('the_content', function ($content) {
     $c = gc_config();
-    if (!$c || !is_singular('gc_item') || !in_the_loop() || !is_main_query() || post_password_required()) {
+    // Apna layout wali theme fields khud dikhati hai.
+    if (!$c || current_theme_supports('gc-custom-layout') || !is_singular('gc_item') || !in_the_loop() || !is_main_query() || post_password_required()) {
         return $content;
     }
 

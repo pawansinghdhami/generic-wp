@@ -14,7 +14,7 @@ function gc_demo_data()
 function gc_demo_remove()
 {
     $ids = get_posts([
-        'post_type'   => ['gc_item', 'attachment'],
+        'post_type'   => ['gc_item', 'attachment', 'gc_request'],
         'post_status' => 'any',
         'meta_key'    => '_gc_demo',
         'numberposts' => -1,
@@ -46,16 +46,23 @@ function gc_demo_term($name)
     return (int) $term['term_id'];
 }
 
-// demo/images/<item-name>.jpg ho to wahi photo, warna ek placeholder drawing.
-function gc_demo_image($post_id, $title, $shape, $index)
+// demo/images/male/ aur demo/images/female/ me kisi bhi naam ki photos.
+function gc_demo_pool($folder)
+{
+    $files = glob(__DIR__ . "/demo/images/$folder/*") ?: [];
+    return array_values(preg_grep('/\.(jpe?g|png|webp)$/i', $files));
+}
+
+// Di hui photo, ya demo/images/<item-name>.jpg, warna ek placeholder drawing.
+function gc_demo_image($post_id, $title, $shape, $index, $photo = '')
 {
     require_once ABSPATH . 'wp-admin/includes/image.php';
     $slug = sanitize_title($title);
     $name = '';
-    foreach (['jpg', 'png', 'webp'] as $ext) {
-        $custom = __DIR__ . "/demo/images/$slug.$ext";
+    $candidates = $photo ? [$photo] : array_map(fn($ext) => __DIR__ . "/demo/images/$slug.$ext", ['jpg', 'jpeg', 'png', 'webp']);
+    foreach ($candidates as $custom) {
         if (is_readable($custom)) {
-            $name = "demo-$slug.$ext";
+            $name = "demo-$slug." . strtolower(pathinfo($custom, PATHINFO_EXTENSION));
             $bits = file_get_contents($custom);
             break;
         }
@@ -63,15 +70,16 @@ function gc_demo_image($post_id, $title, $shape, $index)
 
     if (!$name) {
         if (!function_exists('imagecreatetruecolor')) return;
-        $colors = [[15, 111, 181], [22, 138, 118], [120, 81, 169], [186, 92, 60], [66, 99, 135]];
-        $img = imagecreatetruecolor(800, 600);
+        // Photo na ho to halka placeholder, taaki page saaf lage.
+        $colors = [[223, 236, 247], [222, 242, 236], [236, 230, 246], [249, 233, 225], [229, 234, 243]];
+        $img = imagecreatetruecolor(800, 800);
         imagefill($img, 0, 0, imagecolorallocate($img, ...$colors[$index % count($colors)]));
-        $light = imagecolorallocate($img, 240, 244, 248);
+        $shadow = imagecolorallocate($img, 138, 160, 184);
         if ($shape === 'gem') {
-            imagefilledpolygon($img, [220, 250, 310, 160, 490, 160, 580, 250, 400, 450], $light);
+            imagefilledpolygon($img, [220, 350, 310, 260, 490, 260, 580, 350, 400, 550], $shadow);
         } else {
-            imagefilledellipse($img, 400, 220, 200, 200, $light);
-            imagefilledarc($img, 400, 600, 460, 500, 180, 360, $light, IMG_ARC_PIE);
+            imagefilledellipse($img, 400, 320, 230, 260, $shadow);
+            imagefilledarc($img, 400, 800, 560, 620, 180, 360, $shadow, IMG_ARC_PIE);
         }
         ob_start();
         imagepng($img);
@@ -96,21 +104,54 @@ function gc_demo_load($data)
 {
     gc_demo_remove();
 
+    $items = $data['items'];
+    $pools = ['male' => gc_demo_pool('male'), 'female' => gc_demo_pool('female')];
+    if (isset($data['female']) && ($pools['male'] || $pools['female'])) {
+        // Har doctor ko alag photo; jiske liye photo nahi bachi wo load nahi hota.
+        $picked = [];
+        foreach ($items as $item) {
+            $group = in_array($item['title'], $data['female'], true) ? 'female' : 'male';
+            if ($pools[$group]) {
+                $item['photo'] = array_shift($pools[$group]);
+                $picked[] = $item;
+            }
+        }
+        $items = $picked;
+    }
+
     // Ulte order me, taaki list me JSON wala order dikhe.
-    foreach (array_reverse($data['items']) as $i => $item) {
+    foreach (array_reverse($items) as $i => $item) {
         $id = wp_insert_post([
             'post_type'    => 'gc_item',
             'post_status'  => 'publish',
             'post_title'   => $item['title'],
             'post_content' => $item['content'],
-            'post_date'    => wp_date('Y-m-d H:i:s', time() - (count($data['items']) - $i) * 60),
+            'post_date'    => wp_date('Y-m-d H:i:s', time() - (count($items) - $i) * 60),
             'meta_input'   => ['_gc_demo' => 1],
         ]);
         wp_set_object_terms($id, gc_demo_term($item['category']), 'gc_category');
         foreach ($item['fields'] as $key => $value) {
             update_post_meta($id, 'gc_' . $key, sanitize_text_field($value));
         }
-        gc_demo_image($id, $item['title'], $data['image'], $i);
+        gc_demo_image($id, $item['title'], $data['image'], $i, $item['photo'] ?? '');
+    }
+
+    // Sample requests, taaki admin me booking list khali na dikhe.
+    foreach ($data['requests'] ?? [] as $r) {
+        $item = get_posts(['post_type' => 'gc_item', 'title' => $r['item'], 'numberposts' => 1, 'fields' => 'ids']);
+        wp_insert_post([
+            'post_type'   => 'gc_request',
+            'post_status' => 'private',
+            'post_title'  => $r['name'],
+            'meta_input'  => [
+                '_gc_demo'   => 1,
+                '_gc_phone'  => $r['phone'],
+                '_gc_item'   => $item[0] ?? 0,
+                '_gc_date'   => wp_date('Y-m-d', time() + $r['days'] * DAY_IN_SECONDS),
+                '_gc_slot'   => $r['slot'],
+                '_gc_status' => $r['status'],
+            ],
+        ]);
     }
 
     // Pages sirf tab banenge ya bharenge jab wo na hon ya khali hon.
