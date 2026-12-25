@@ -1,0 +1,15 @@
+{
+  "image": "gem",
+  "items": [
+    { "title": "Classic Gold Ring", "category": "Daily Wear", "content": "Roz pehenne ke liye halki ring.", "fields": { "metal": "Gold", "purity": "22K", "weight": "4.5", "price": "32000" } },
+    { "title": "Bridal Gold Necklace", "category": "Bridal", "content": "Shaadi ke liye traditional design.", "fields": { "metal": "Gold", "purity": "22K", "weight": "38", "price": "275000" } },
+    { "title": "Silver Anklet Pair", "category": "Daily Wear", "content": "Ghungroo wali payal.", "fields": { "metal": "Silver", "purity": "925", "weight": "40", "price": "4200" } },
+    { "title": "Diamond Stud Earrings", "category": "Diamond", "content": "Office aur party dono ke liye.", "fields": { "metal": "Gold", "purity": "18K", "weight": "2.8", "price": "46000" } },
+    { "title": "Gold Bangle Set", "category": "Bridal", "content": "Chaar bangles ka set.", "fields": { "metal": "Gold", "purity": "22K", "weight": "48", "price": "345000" } },
+    { "title": "Silver Coin", "category": "Gifting", "content": "Tyohaar par gift karne ke liye.", "fields": { "metal": "Silver", "purity": "999", "weight": "10", "price": "1200" } }
+  ],
+  "pages": [
+    { "title": "About Us", "content": "Hum ek demo jewellery store hain jahan gold, silver aur diamond ke designs milte hain." },
+    { "title": "Contact Us", "content": "Demo Jewellers, Main Market, Demo City\n\nPhone: +91 00000 00000\nEmail: hello@example.com\nRoz 10 AM - 8 PM" }
+  ]
+}

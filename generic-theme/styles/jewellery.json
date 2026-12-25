@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Jewellery",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "base", "name": "Base", "color": "#fffdf8" },
+        { "slug": "contrast", "name": "Contrast", "color": "#2b2118" },
+        { "slug": "primary", "name": "Primary", "color": "#8a6414" },
+        { "slug": "surface", "name": "Surface", "color": "#f7efdc" }
+      ]
+    }
+  }
+}

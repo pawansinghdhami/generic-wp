@@ -3,7 +3,68 @@
   "category": { "singular": "Specialization", "slug": "specialization" },
   "fields": [
     { "key": "qualification", "label": "Qualification", "type": "text" },
-    { "key": "fees", "label": "Consultation Fee", "type": "number" },
-    { "key": "timing", "label": "Timing", "type": "text" }
-  ]
+    { "key": "experience", "label": "Experience", "type": "text" },
+    { "key": "fees", "label": "Consultation Fee", "type": "number", "prefix": "₹" },
+    { "key": "days", "label": "Available Days", "type": "text" },
+    { "key": "timing", "label": "Timing", "type": "text" },
+    { "key": "languages", "label": "Languages", "type": "text" },
+    { "key": "room", "label": "OPD Room", "type": "text" }
+  ],
+  "site": {
+    "phone": "+91 00000 00000",
+    "whatsapp": "910000000000",
+    "email": "care@example.com",
+    "address": "12 Health Avenue, Sector 5, Demo City",
+    "hours": "Mon – Sat: 8 AM – 9 PM | Emergency 24x7",
+    "colors": { "primary": "#0b6fb8", "dark": "#0d2b45", "accent": "#14a38b", "soft": "#eef6fc" },
+    "about": "A multispeciality clinic where experienced doctors, modern diagnostics and patient friendly care come together under one roof.",
+    "hero": {
+      "badge": "Trusted multispeciality care",
+      "title": "Your health, in expert hands",
+      "text": "Consult experienced specialists, check timings and fees, and book your appointment online in under a minute.",
+      "search": "Search by doctor name"
+    },
+    "cta": "Book Appointment",
+    "card_fields": ["experience", "fees", "timing"],
+    "stats": [["{count}", "Specialist doctors"], ["8", "Specialities"], ["15K+", "Patients served"], ["24x7", "Emergency help"]],
+    "headings": {
+      "categories": ["Our Specialities", "Find the right specialist for your need"],
+      "items": ["Meet Our Doctors", "Qualified, experienced and caring"],
+      "features": ["Why Choose Us", "Everything you need for a comfortable visit"],
+      "steps": ["How It Works", "Book a visit in three simple steps"],
+      "testimonials": ["What Patients Say", "Sample feedback for demo purposes"],
+      "faq": ["Frequently Asked Questions", ""]
+    },
+    "icons": { "Cardiologist": "❤️", "Dermatologist": "✨", "Pediatrician": "🧸", "Gynecologist": "🌸", "Orthopedic": "🦴", "Dentist": "🦷", "General Physician": "🩺", "ENT Specialist": "👂" },
+    "features": [
+      ["🩺", "Experienced Doctors", "Specialists with years of clinical practice."],
+      ["🧪", "In-house Diagnostics", "Lab tests and imaging under the same roof."],
+      ["💊", "Pharmacy", "Get your prescribed medicines before you leave."],
+      ["🚑", "Emergency Care", "Round the clock support for urgent cases."],
+      ["🕒", "Less Waiting", "Fixed time slots so you wait less."],
+      ["💳", "Easy Payments", "Cash, card and UPI accepted."]
+    ],
+    "steps": [
+      ["Choose a doctor", "Browse by speciality and compare timing and fees."],
+      ["Request a slot", "Pick your preferred date and time and share your number."],
+      ["Get confirmation", "Our team calls you to confirm the appointment."]
+    ],
+    "testimonials": [
+      ["The booking was quick and the doctor explained everything patiently.", "Priya S."],
+      ["Clean clinic, friendly staff and very little waiting time.", "Rahul M."],
+      ["Good to see fees and timing before visiting. Very convenient.", "Farah K."]
+    ],
+    "faq": [
+      ["Is the appointment confirmed immediately?", "No. You send a request and our team calls to confirm the slot."],
+      ["Do I need to carry old reports?", "Yes, please bring previous prescriptions and reports if you have them."],
+      ["What if I cannot visit?", "Call us and we will move your appointment to another time."],
+      ["Which payment modes are accepted?", "Cash, debit or credit card and UPI."]
+    ],
+    "booking": {
+      "title": "Book an Appointment",
+      "menu": "Appointments",
+      "date": true,
+      "slots": ["Morning (8 AM – 12 PM)", "Afternoon (12 PM – 4 PM)", "Evening (4 PM – 9 PM)"]
+    }
+  }
 }

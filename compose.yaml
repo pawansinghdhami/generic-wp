@@ -16,14 +16,14 @@ services:
     depends_on:
       - db
     ports:
-      - "8888:80"
+      - "${WP_PORT:-8888}:80"
     environment:
       WORDPRESS_DB_HOST: db
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_CONFIG_EXTRA: |
-        define('GC_APP', 'doctor');
+        define('GC_APP', '${GC_APP:-doctor}');
         if (isset($$_SERVER['HTTP_HOST'])) {
             define('WP_HOME', 'http://' . $$_SERVER['HTTP_HOST']);
             define('WP_SITEURL', 'http://' . $$_SERVER['HTTP_HOST']);
@@ -31,6 +31,8 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./generic-core:/var/www/html/wp-content/plugins/generic-core
+      - ./generic-theme:/var/www/html/wp-content/themes/generic-theme
+      - ./bwk-theme:/var/www/html/wp-content/themes/bwk-theme
 
 volumes:
   db_data:

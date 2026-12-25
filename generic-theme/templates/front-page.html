@@ -1,0 +1,27 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group">
+  <!-- wp:site-title {"level":1,"textAlign":"center","isLink":false} /-->
+  <!-- wp:site-tagline {"textAlign":"center"} /-->
+
+  <!-- wp:query {"query":{"perPage":6,"postType":"gc_item","order":"desc","orderBy":"date","inherit":false},"align":"wide"} -->
+  <div class="wp-block-query alignwide">
+    <!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+      <!-- wp:group {"className":"gc-card"} -->
+      <div class="wp-block-group gc-card">
+        <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3"} /-->
+        <!-- wp:post-title {"isLink":true,"level":3} /-->
+        <!-- wp:post-terms {"term":"gc_category"} /-->
+        <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"gc/fields"}}}} -->
+        <p></p>
+        <!-- /wp:paragraph -->
+      </div>
+      <!-- /wp:group -->
+    <!-- /wp:post-template -->
+  </div>
+  <!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

@@ -1,0 +1,32 @@
+/*
+Theme Name: BusinessWebKit Theme
+Description: Har business ke liye reusable block theme.
+Version: 0.1.0
+Requires at least: 6.7
+Requires PHP: 7.4
+*/
+
+header.wp-block-template-part > .wp-block-group { max-width: 1100px; margin: 0 auto; padding: 16px 0; border-bottom: 1px solid #e3ebf3; }
+header .wp-block-site-title { font-size: 1.3rem; font-weight: 700; }
+header .wp-block-site-title a { text-decoration: none; }
+
+/* Homepage hero */
+.home main > .wp-block-site-title,
+.home main > .wp-block-site-tagline { box-sizing: border-box; width: 100%; max-width: 1100px; background: var(--wp--preset--color--surface); }
+.home main > .wp-block-site-title { padding: 56px 20px 8px; border-radius: 16px 16px 0 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; }
+.home main > .wp-block-site-tagline { margin-top: 0; padding: 0 20px 56px; border-radius: 0 0 16px 16px; font-size: 1.15rem; }
+
+/* Cards */
+.gc-card { box-sizing: border-box; height: 100%; padding: 24px; background: var(--wp--preset--color--base); border: 1px solid #e3ebf3; border-radius: 14px; box-shadow: 0 2px 10px rgba(15, 35, 60, .06); transition: transform .2s, box-shadow .2s; }
+.gc-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 35, 60, .12); }
+.gc-card > * { margin-block: 0 12px; }
+.gc-card img { border-radius: 8px; }
+.gc-card .wp-block-post-title { font-size: 1.25rem; }
+.gc-card .wp-block-post-title a,
+.gc-card .wp-block-post-terms a { text-decoration: none; }
+.gc-card .wp-block-post-terms a { display: inline-block; padding: 2px 12px; background: var(--wp--preset--color--surface); border-radius: 999px; font-size: .85rem; }
+.gc-card > p { font-size: .95rem; }
+
+/* Footer */
+footer.wp-block-template-part > .wp-block-group { margin-top: 64px; padding: 32px 20px; gap: 4px; border-radius: 16px; }
+footer.wp-block-template-part > .wp-block-group > * { margin: 0; }
