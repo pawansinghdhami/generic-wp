@@ -1,0 +1,9 @@
+{
+  "item": { "singular": "Doctor", "plural": "Doctors", "slug": "doctors" },
+  "category": { "singular": "Specialization", "slug": "specialization" },
+  "fields": [
+    { "key": "qualification", "label": "Qualification", "type": "text" },
+    { "key": "fees", "label": "Consultation Fee", "type": "number" },
+    { "key": "timing", "label": "Timing", "type": "text" }
+  ]
+}
