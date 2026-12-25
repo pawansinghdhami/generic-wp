@@ -8,6 +8,7 @@
 
 defined('ABSPATH') || exit;
 require __DIR__ . '/cards.php';
+require __DIR__ . '/demo.php';
 
 function gc_config()
 {

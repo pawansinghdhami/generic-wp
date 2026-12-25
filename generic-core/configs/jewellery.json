@@ -1,0 +1,10 @@
+{
+  "item": { "singular": "Product", "plural": "Products", "slug": "products" },
+  "category": { "singular": "Collection", "slug": "collection" },
+  "fields": [
+    { "key": "metal", "label": "Metal", "type": "text" },
+    { "key": "purity", "label": "Purity", "type": "text" },
+    { "key": "weight", "label": "Weight (grams)", "type": "text" },
+    { "key": "price", "label": "Price (₹)", "type": "number" }
+  ]
+}

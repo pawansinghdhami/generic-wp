@@ -1,0 +1,17 @@
+{
+  "image": "person",
+  "items": [
+    { "title": "Dr. Aarav Mehta", "category": "Cardiologist", "content": "Dil ki bimariyon ke specialist, 14 saal ka anubhav.", "fields": { "qualification": "MBBS, MD, DM (Cardiology)", "fees": "800", "timing": "10:00 AM - 2:00 PM" } },
+    { "title": "Dr. Nisha Verma", "category": "Dermatologist", "content": "Skin aur hair ki samasyaon ka ilaaj.", "fields": { "qualification": "MBBS, MD (Dermatology)", "fees": "600", "timing": "11:00 AM - 5:00 PM" } },
+    { "title": "Dr. Kabir Sinha", "category": "Pediatrician", "content": "Bachchon ki sehat aur teekakaran.", "fields": { "qualification": "MBBS, DCH", "fees": "500", "timing": "9:00 AM - 1:00 PM" } },
+    { "title": "Dr. Meera Iyer", "category": "Gynecologist", "content": "Mahilaon ki sehat aur pregnancy care.", "fields": { "qualification": "MBBS, MS (Obs & Gyn)", "fees": "700", "timing": "4:00 PM - 8:00 PM" } },
+    { "title": "Dr. Rohan Kapoor", "category": "Orthopedic", "content": "Haddi aur jodon ke dard ka ilaaj.", "fields": { "qualification": "MBBS, MS (Ortho)", "fees": "750", "timing": "10:00 AM - 4:00 PM" } },
+    { "title": "Dr. Sana Qureshi", "category": "Dentist", "content": "Daanton ki jaanch, safai aur root canal.", "fields": { "qualification": "BDS, MDS", "fees": "400", "timing": "12:00 PM - 7:00 PM" } },
+    { "title": "Dr. Vikram Rao", "category": "General Physician", "content": "Bukhar, sugar aur BP jaisi aam bimariyan.", "fields": { "qualification": "MBBS, MD (Medicine)", "fees": "450", "timing": "9:00 AM - 6:00 PM" } },
+    { "title": "Dr. Ananya Bose", "category": "ENT Specialist", "content": "Kaan, naak aur gale ke specialist.", "fields": { "qualification": "MBBS, MS (ENT)", "fees": "550", "timing": "2:00 PM - 6:00 PM" } }
+  ],
+  "pages": [
+    { "title": "About Us", "content": "Hum ek demo clinic hain jahan kai specializations ke doctors ek hi jagah milte hain." },
+    { "title": "Contact Us", "content": "Demo Clinic, Sector 1, Demo City\n\nPhone: +91 00000 00000\nEmail: hello@example.com\nSomvaar se Shanivaar, 9 AM - 8 PM" }
+  ]
+}
