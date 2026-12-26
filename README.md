@@ -9,6 +9,21 @@ First demo: **doctor / clinic website**. Second: **jewellery store**.
 
 ---
 
+<p align="center">
+  <img src="https://img.shields.io/badge/WordPress-21759B?style=for-the-badge&logo=wordpress&logoColor=white" alt="WordPress" />
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white" alt="MariaDB" />
+  <img src="https://img.shields.io/badge/Podman-892CA0?style=for-the-badge&logo=podman&logoColor=white" alt="Podman" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Architecture-Config--Driven-blue?style=flat-square" alt="Config Driven Architecture" />
+  <img src="https://img.shields.io/badge/Project-Active-success?style=flat-square" alt="Project Status" />
+  <img src="https://img.shields.io/badge/Testing-Manual-orange?style=flat-square" alt="Manual Testing" />
+</p>
+
 ## 1. Features
 
 ### Public website
